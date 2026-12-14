@@ -11,7 +11,7 @@ public class APIendpoints {
 
   // Add authentication header if an access token exists in the session
   // Reference:
-  // https://docs.gatling.io/reference/script/protocols/http/protocol/#header
+  // https://docs.gatling.io/reference/script/http/protocol/#header
   public static final HttpProtocolBuilder withAuthenticationHeader(
       HttpProtocolBuilder protocolBuilder) {
     return protocolBuilder.header(
@@ -21,8 +21,8 @@ public class APIendpoints {
 
   // Define session retrieval endpoint with response validation and data
   // extraction
-  // Reference: https://docs.gatling.io/reference/script/core/checks/#validating
-  // Reference: https://docs.gatling.io/reference/script/core/checks/#extracting
+  // Reference: https://docs.gatling.io/concepts/checks/#validating
+  // Reference: https://docs.gatling.io/concepts/checks/#extracting
   public static final HttpRequestActionBuilder session =
       http("Session")
           .get("/session")
@@ -45,7 +45,7 @@ public class APIendpoints {
 
   // Define login request
   // Reference:
-  // https://docs.gatling.io/reference/script/protocols/http/request/#forms
+  // https://docs.gatling.io/reference/script/http/request/#forms
   public static final HttpRequestActionBuilder login =
       http("Login")
           .post("/login")
@@ -71,7 +71,7 @@ public class APIendpoints {
 
   // Define the "Add to Cart" request with a JSON payload
   // Reference:
-  // https://docs.gatling.io/reference/script/protocols/http/request/#elfilebody
+  // https://docs.gatling.io/reference/script/http/request/#elfilebody
   public static final HttpRequestActionBuilder cart =
       http("Add to Cart")
           .post("/cart")

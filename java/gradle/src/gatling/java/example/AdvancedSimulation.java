@@ -13,7 +13,7 @@ import java.util.List;
 public class AdvancedSimulation extends Simulation {
 
   // Define HTTP protocol configuration with authentication header
-  // Reference: https://docs.gatling.io/reference/script/protocols/http/protocol/
+  // Reference: https://docs.gatling.io/reference/script/http/protocol/
   static final HttpProtocolBuilder httpProtocolWithAuthentication =
       withAuthenticationHeader(
           http.baseUrl(baseUrl)
@@ -23,7 +23,7 @@ public class AdvancedSimulation extends Simulation {
 
   // Define scenario 1 with a random traffic distribution
   // Reference:
-  // https://docs.gatling.io/reference/script/core/scenario/#randomswitch
+  // https://docs.gatling.io/concepts/scenario/#randomswitch
   static final ScenarioBuilder scn1 =
       scenario("Scenario 1")
           .exitBlockOnFail()
@@ -58,7 +58,7 @@ public class AdvancedSimulation extends Simulation {
 
   // Define scenario 2 with a uniform traffic distribution
   // Reference:
-  // https://docs.gatling.io/reference/script/core/scenario/#uniformrandomswitch
+  // https://docs.gatling.io/concepts/scenario/#uniformrandomswitch
   static final ScenarioBuilder scn2 =
       scenario("Scenario 2")
           .exitBlockOnFail()
@@ -88,7 +88,7 @@ public class AdvancedSimulation extends Simulation {
           .exitHereIfFailed();
 
   // Define different load injection profiles
-  // Reference: https://docs.gatling.io/reference/script/core/injection/
+  // Reference: https://docs.gatling.io/concepts/injection/
   static final PopulationBuilder injectionProfile(ScenarioBuilder scn) {
     return switch (testType) {
       case "capacity" ->
@@ -111,7 +111,7 @@ public class AdvancedSimulation extends Simulation {
   }
 
   // Define assertions for different test types
-  // Reference: https://docs.gatling.io/reference/script/core/assertions/
+  // Reference: https://docs.gatling.io/concepts/assertions/
   static final List<Assertion> assertions =
       List.of(
           global().responseTime().percentile(90.0).lt(500),

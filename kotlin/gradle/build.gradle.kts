@@ -20,7 +20,7 @@ group = "example"
 
 gatling {
     enterprise.closureOf<Any> {
-        // Enterprise Cloud (https://cloud.gatling.io/) configuration reference: https://docs.gatling.io/reference/integrations/build-tools/gradle-plugin/
+        // Enterprise Cloud (https://cloud.gatling.io/) configuration reference: https://docs.gatling.io/integrations/build-tools/gradle-plugin/
     }
 }
 

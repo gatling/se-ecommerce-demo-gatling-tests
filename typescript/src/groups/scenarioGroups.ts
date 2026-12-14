@@ -5,13 +5,13 @@ import { maxPauseSec, minPauseSec, productsFeederFile } from "../utils/config";
 import { CART_ITEMS, PAGE_INDEX, PRODUCTS } from "../utils/keys";
 
 // Define a feeder for user data
-// Reference: https://docs.gatling.io/reference/script/core/feeder/
+// Reference: https://docs.gatling.io/concepts/session/feeders/
 export const usersFeeder = jsonFile("data/users_dev1.json").circular();
 
 export const productsFeeder = csv(productsFeederFile).circular();
 
 // Define home page actions for anonymous users
-// Reference: https://docs.gatling.io/reference/script/core/group/
+// Reference: https://docs.gatling.io/concepts/scenario/#group
 export const homeAnonymous = group("homeAnonymous").on(
   homePage,
   session,

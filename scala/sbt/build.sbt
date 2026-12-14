@@ -11,5 +11,5 @@ libraryDependencies += "io.gatling.highcharts" % "gatling-charts-highcharts" % g
 libraryDependencies += "io.gatling"            % "gatling-test-framework"    % gatlingVersion % "test,it"
 libraryDependencies += "com.fasterxml.jackson.module" %% "jackson-module-scala" % "2.21.0"
 
-// Enterprise Cloud (https://cloud.gatling.io/) configuration reference: https://gatling.io/docs/gatling/reference/current/extensions/sbt_plugin/#working-with-gatling-enterprise-cloud
+// Enterprise Cloud (https://cloud.gatling.io/) configuration reference: https://docs.gatling.io/integrations/build-tools/sbt-plugin/#running-your-simulations-on-gatling-enterprise
 // Enterprise Self-Hosted configuration reference: https://gatling.io/docs/gatling/reference/current/extensions/sbt_plugin/#working-with-gatling-enterprise-self-hosted

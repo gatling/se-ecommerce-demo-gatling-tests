@@ -6,11 +6,11 @@ import io.gatling.http.Predef._
 class BasicSimulation extends Simulation {
 
   // Load VU count from system properties
-  // Reference: https://docs.gatling.io/guides/passing-parameters/
+  // Reference: https://docs.gatling.io/guides/optimize-scripts/passing-parameters/
   val vu: Int = Integer.getInteger("vu", 1)
 
   // Define HTTP configuration
-  // Reference: https://docs.gatling.io/reference/script/protocols/http/protocol/
+  // Reference: https://docs.gatling.io/reference/script/http/protocol/
   val httpProtocol = http
     .baseUrl("https://api-ecomm.gatling.io")
     .acceptHeader("application/json")
@@ -19,16 +19,16 @@ class BasicSimulation extends Simulation {
     )
 
   // Define scenario
-  // Reference: https://docs.gatling.io/reference/script/core/scenario/
+  // Reference: https://docs.gatling.io/concepts/scenario/
   private val scenario1 = scenario("Scenario 1")
     .exec(http("Session").get("/session"))
 
   // Define assertions
-  // Reference: https://docs.gatling.io/reference/script/core/assertions/
+  // Reference: https://docs.gatling.io/concepts/assertions/
   private val assertion = global.failedRequests.count.lt(1)
 
   // Define injection profile and execute the test
-  // Reference: https://docs.gatling.io/reference/script/core/injection/
+  // Reference: https://docs.gatling.io/concepts/injection/
   setUp(
     scenario1.inject(atOnceUsers(vu))
   ).assertions(assertion).protocols(httpProtocol)

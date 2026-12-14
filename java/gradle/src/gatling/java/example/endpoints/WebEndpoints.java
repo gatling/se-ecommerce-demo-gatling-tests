@@ -9,7 +9,7 @@ public class WebEndpoints {
 
   // Define the home page request with response status validation
   // Reference:
-  // https://docs.gatling.io/reference/script/protocols/http/request/#checks
+  // https://docs.gatling.io/reference/script/http/request/#checks
   public static final HttpRequestActionBuilder homePage =
       http("HomePage")
           .get(pageUrl)
@@ -17,7 +17,7 @@ public class WebEndpoints {
 
   // Define the login page request with response status validation
   // Reference:
-  // https://docs.gatling.io/reference/script/protocols/http/request/#checks
+  // https://docs.gatling.io/reference/script/http/request/#checks
   public static final HttpRequestActionBuilder loginPage =
       http("LoginPage").get(pageUrl + "/login").check(status().in(200, 304));
 }

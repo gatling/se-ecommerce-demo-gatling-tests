@@ -3,7 +3,7 @@ import targetEnvResolver from "./targetEnvResolver";
 
 
 // Define the target environment (default: DEV)
-// Reference: https://docs.gatling.io/guides/passing-parameters/#javascript
+// Reference: https://docs.gatling.io/guides/optimize-scripts/passing-parameters/#javascript
 export const targetEnv = getParameter("targetEnv", "DEV");
 
 // Load testing configuration

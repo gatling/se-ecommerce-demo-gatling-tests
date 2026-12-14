@@ -8,7 +8,7 @@ interface Session {
 }
 
 // Add authentication header if an access token exists in the session
-// Reference: https://docs.gatling.io/reference/script/protocols/http/protocol/#header
+// Reference: https://docs.gatling.io/reference/script/http/protocol/#header
 export function withAuthenticationHeader(protocolBuilder: HttpProtocolBuilder) {
   return protocolBuilder.header("Authorization", (session: Session) =>
     session.contains(ACCESS_TOKEN) ? session.get(ACCESS_TOKEN) : ""
@@ -16,8 +16,8 @@ export function withAuthenticationHeader(protocolBuilder: HttpProtocolBuilder) {
 }
 
 // Define session retrieval endpoint with response validation and data extraction
-// Reference: https://docs.gatling.io/reference/script/core/checks/#validating
-// Reference: https://docs.gatling.io/reference/script/core/checks/#extracting
+// Reference: https://docs.gatling.io/concepts/checks/#validating
+// Reference: https://docs.gatling.io/concepts/checks/#extracting
 export const session = http("Session")
   .get("/session")
   .check(status().is(200))
@@ -31,7 +31,7 @@ export const products = http(`Product page: #{${PAGE_INDEX}}`)
   .check(jmesPath("products").saveAs(PRODUCTS));
 
 // Define login request
-// Reference: https://docs.gatling.io/reference/script/protocols/http/request/#forms
+// Reference: https://docs.gatling.io/reference/script/http/request/#forms
 export const login = http("Login")
   .post("/login")
   .asFormUrlEncoded()
@@ -47,7 +47,7 @@ export const search = http("Search")
   .check(status().is(200));
 
 // Define the "Add to Cart" request with a JSON payload
-// Reference: https://docs.gatling.io/reference/script/protocols/http/request/#elfilebody
+// Reference: https://docs.gatling.io/reference/script/http/request/#elfilebody
 export const cart = http("Add to Cart")
   .post("/cart")
   .asJson()

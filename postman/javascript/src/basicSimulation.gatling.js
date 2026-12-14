@@ -3,7 +3,7 @@ import { postman, postmanProtocol } from "@gatling.io/postman";
 
 export default simulation((setUp) => {
   // Load VU count from system properties
-  // Reference: https://docs.gatling.io/guides/passing-parameters/
+  // Reference: https://docs.gatling.io/guides/optimize-scripts/passing-parameters/
   const vu = parseInt(getParameter("vu", "1"));
 
   // Define the postman collection with its corresponding environment
@@ -13,7 +13,7 @@ export default simulation((setUp) => {
     .environment("gatlingEcommerce.postman_environment.json");
 
   // Define Postman protocol without any configuration
-  // Reference: https://docs.gatling.io/reference/script/protocols/postman/#dsl-overview
+  // Reference: https://docs.gatling.io/integrations/postman/#sdk-overview
   const basePostmanProtocol = postmanProtocol(collection);
 
   // Define scenario

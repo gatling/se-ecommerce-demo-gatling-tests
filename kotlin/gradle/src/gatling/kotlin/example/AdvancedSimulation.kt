@@ -12,7 +12,7 @@ import kotlin.collections.List
 class AdvancedSimulation : Simulation() {
 
   // Define HTTP protocol configuration with authentication header
-  // Reference: https://docs.gatling.io/reference/script/protocols/http/protocol/
+  // Reference: https://docs.gatling.io/reference/script/http/protocol/
   companion object {
     val httpProtocolWithAuthentication =
         withAuthenticationHeader(
@@ -24,7 +24,7 @@ class AdvancedSimulation : Simulation() {
   }
 
   // Define scenario 1 with a random traffic distribution
-  // Reference: https://docs.gatling.io/reference/script/core/scenario/#randomswitch
+  // Reference: https://docs.gatling.io/concepts/scenario/#randomswitch
   val scn1: ScenarioBuilder =
       scenario("Scenario 1")
           .exitBlockOnFail()
@@ -58,7 +58,7 @@ class AdvancedSimulation : Simulation() {
           .exitHereIfFailed()
 
   // Define scenario 2 with a uniform traffic distribution
-  // Reference: https://docs.gatling.io/reference/script/core/scenario/#uniformrandomswitch
+  // Reference: https://docs.gatling.io/concepts/scenario/#uniformrandomswitch
   val scn2: ScenarioBuilder =
       scenario("Scenario 2")
           .exitBlockOnFail()
@@ -88,7 +88,7 @@ class AdvancedSimulation : Simulation() {
           .exitHereIfFailed()
 
   // Define different load injection profiles
-  // Reference: https://docs.gatling.io/reference/script/core/injection/
+  // Reference: https://docs.gatling.io/concepts/injection/
   private fun injectionProfile(scn: ScenarioBuilder): PopulationBuilder {
     return when (testType) {
       "capacity" ->
@@ -111,7 +111,7 @@ class AdvancedSimulation : Simulation() {
   }
 
   // Define assertions for different test types
-  // Reference: https://docs.gatling.io/reference/script/core/assertions/
+  // Reference: https://docs.gatling.io/concepts/assertions/
   private val assertions: List<Assertion> =
       listOf(
           global().responseTime().percentile(90.0).lt(500),

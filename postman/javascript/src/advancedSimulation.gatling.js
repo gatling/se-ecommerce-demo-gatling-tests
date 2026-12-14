@@ -29,11 +29,11 @@ import { addToCart, authenticate, homeAnonymous, homeAuthenticated } from "./gro
 
 export default simulation((setUp) => {
   // Define Postman protocol without any configuration
-  // Reference: https://docs.gatling.io/reference/script/protocols/postman/#dsl-overview
+  // Reference: https://docs.gatling.io/integrations/postman/#sdk-overview
   const basePostmanProtocol = postmanProtocol(collection);
 
   // Define scenario 1 with a random traffic distribution
-  // Reference: https://docs.gatling.io/reference/script/core/scenario/#randomswitch
+  // Reference: https://docs.gatling.io/concepts/scenario/#randomswitch
   const scn1 = scenario("Scenario 1")
     .exec(
       // Initialize the Postman scoped variables. This is not automated yet, except when using collection.scenario().
@@ -69,7 +69,7 @@ export default simulation((setUp) => {
     .exitHereIfFailed();
 
   // Define scenario 2 with a uniform traffic distribution
-  // Reference: https://docs.gatling.io/reference/script/core/scenario/#uniformrandomswitch
+  // Reference: https://docs.gatling.io/concepts/scenario/#uniformrandomswitch
   const scn2 = scenario("Scenario 2")
     .exec(
       // Initialize the Postman scoped variables. This is not automated yet, expect when using collection.scenario().

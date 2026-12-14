@@ -8,7 +8,7 @@ import example.utils.Keys._
 object APIEndpoints {
 
   // Add authentication header if an access token exists in the session
-  // Reference: https://docs.gatling.io/reference/script/protocols/http/protocol/#header
+  // Reference: https://docs.gatling.io/reference/script/http/protocol/#header
   def withAuthenticationHeader(
       protocolBuilder: HttpProtocolBuilder
   ): HttpProtocolBuilder = {
@@ -21,8 +21,8 @@ object APIEndpoints {
   }
 
   // Define session retrieval endpoint with response validation and data extraction
-  // Reference: https://docs.gatling.io/reference/script/core/checks/#validating
-  // Reference: https://docs.gatling.io/reference/script/core/checks/#extracting
+  // Reference: https://docs.gatling.io/concepts/checks/#validating
+  // Reference: https://docs.gatling.io/concepts/checks/#extracting
   val session = http("Session")
     .get("/session")
     .check(status.is(200))
@@ -36,7 +36,7 @@ object APIEndpoints {
     .check(jmesPath("products").saveAs(PRODUCTS))
 
   // Define login request
-  // Reference: https://docs.gatling.io/reference/script/protocols/http/request/#forms
+  // Reference: https://docs.gatling.io/reference/script/http/request/#forms
   val login = http("Login")
     .post("/login")
     .asFormUrlEncoded
@@ -52,7 +52,7 @@ object APIEndpoints {
     .check(status.is(200))
 
   // Define the "Add to Cart" request with a JSON payload
-  // Reference: https://docs.gatling.io/reference/script/protocols/http/request/#elfilebody
+  // Reference: https://docs.gatling.io/reference/script/http/request/#elfilebody
   val cart = http("Add to Cart")
     .post("/cart")
     .asJson

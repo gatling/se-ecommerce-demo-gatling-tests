@@ -1,7 +1,7 @@
 # Gatling Postman - JavaScript and TypeScript demo projects
 
 A simple showcase of JavaScript and TypeScript NPM projects using Gatling Postman.
-Please also check out the [Gatling Postman reference documentation](https://docs.gatling.io/reference/script/protocols/postman/).
+Please also check out the [Gatling Postman reference documentation](https://docs.gatling.io/integrations/postman/).
 
 ## Prerequisites
 

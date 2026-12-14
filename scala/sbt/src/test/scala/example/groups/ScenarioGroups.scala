@@ -35,13 +35,13 @@ object ScenarioGroups {
   mapper.registerModule(DefaultScalaModule)
 
   // Define a feeder for user data
-  // Reference: https://docs.gatling.io/reference/script/core/feeder/
+  // Reference: https://docs.gatling.io/concepts/session/feeders/
   private val usersFeeder = jsonFile(usersFeederFile).circular
 
   private val productsFeeder = csv(productsFeederFile).circular
 
   // Define home page actions for anonymous users
-  // Reference: https://docs.gatling.io/reference/script/core/group/
+  // Reference: https://docs.gatling.io/concepts/scenario/#group
   val homeAnonymous: ChainBuilder =
     group("homeAnonymous")(
       homePage,
