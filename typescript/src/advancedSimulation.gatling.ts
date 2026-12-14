@@ -37,7 +37,7 @@ import {
 
 export default simulation((setUp) => {
   // Define HTTP protocol configuration with authentication header
-  // Reference: https://docs.gatling.io/reference/script/protocols/http/protocol/
+  // Reference: https://docs.gatling.io/reference/script/http/protocol/
   const httpProtocol = withAuthenticationHeader(
     http
       .baseUrl(baseUrl)
@@ -49,7 +49,7 @@ export default simulation((setUp) => {
   );
 
   // Define scenario 1 with a random traffic distribution
-  // Reference: https://docs.gatling.io/reference/script/core/scenario/#randomswitch
+  // Reference: https://docs.gatling.io/concepts/scenario/#randomswitch
   const scn1 = scenario("Scenario 1")
     .exitBlockOnFail()
     .on(
@@ -83,7 +83,7 @@ export default simulation((setUp) => {
     .exitHereIfFailed();
 
   // Define scenario 2 with a uniform traffic distribution
-  // Reference: https://docs.gatling.io/reference/script/core/scenario/#uniformrandomswitch
+  // Reference: https://docs.gatling.io/concepts/scenario/#uniformrandomswitch
   const scn2 = scenario("Scenario 2")
     .exitBlockOnFail()
     .on(
@@ -113,7 +113,7 @@ export default simulation((setUp) => {
     .exitHereIfFailed();
 
   // Define different load injection profiles
-  // Reference: https://docs.gatling.io/reference/script/core/injection/
+  // Reference: https://docs.gatling.io/concepts/injection/
   const injectionProfile = (scn: ScenarioBuilder) => {
     switch (testType) {
       case "capacity":
@@ -143,7 +143,7 @@ export default simulation((setUp) => {
   };
 
   // Define assertions for different test types
-  // Reference: https://docs.gatling.io/reference/script/core/assertions/
+  // Reference: https://docs.gatling.io/concepts/assertions/
   const assertions = [
     global().responseTime().percentile(90.0).lt(500),
     global().failedRequests().percent().lt(5.0)

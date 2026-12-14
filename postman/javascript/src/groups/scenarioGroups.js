@@ -4,7 +4,7 @@ import { homePage, loginPage } from "../endpoints/webEndpoints";
 import { maxPauseSec, minPauseSec } from "../utils/config";
 
 // Define home page actions for anonymous users
-// Reference: https://docs.gatling.io/reference/script/core/group/
+// Reference: https://docs.gatling.io/concepts/scenario/#group
 export const homeAnonymous = group("homeAnonymous").on(homePage, session, products);
 
 // Define authentication process

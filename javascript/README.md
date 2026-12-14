@@ -1,6 +1,6 @@
 # Gatling JS - Javascript ecommerce application load tests
 
-A simple showcase of Javascript NPM projects using Gatling JS. Please also check out the [introduction to JavaScript scripting](https://docs.gatling.io/tutorials/scripting-intro-js/) in the Gatling documentation.
+A simple showcase of Javascript NPM projects using Gatling JS. Please also check out the [introduction to JavaScript scripting](https://docs.gatling.io/tutorials/test-as-code/javascript/running-your-first-simulation/) in the Gatling documentation.
 
 ## Prerequisites
 
@@ -21,7 +21,7 @@ You can also launch the simulation with an Alias.
 npm gatling run simA # automatically download Gatling runtime, build the project, and run the simA alias.
 ```
 
-You can also launch the [Gatling Recorder](https://docs.gatling.io/tutorials/recorder/) and use it to capture browser-based actions and help create a realistic user scenario:
+You can also launch the [Gatling Recorder](https://docs.gatling.io/tutorials/low-code/browser/recorder/) and use it to capture browser-based actions and help create a realistic user scenario:
 
 ```shell
 npx gatling recorder

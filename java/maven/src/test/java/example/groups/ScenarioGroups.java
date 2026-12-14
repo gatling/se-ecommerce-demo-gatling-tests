@@ -31,13 +31,13 @@ public class ScenarioGroups {
   private static final ObjectMapper mapper = new ObjectMapper();
 
   // Define a feeder for user data
-  // Reference: https://docs.gatling.io/reference/script/core/feeder/
+  // Reference: https://docs.gatling.io/concepts/session/feeders/
   private static final FeederBuilder<Object> usersFeeder = jsonFile(usersFeederFile).circular();
 
   private static final FeederBuilder<String> productsFeeder = csv(productsFeederFile).circular();
 
   // Define home page actions for anonymous users
-  // Reference: https://docs.gatling.io/reference/script/core/group/
+  // Reference: https://docs.gatling.io/concepts/scenario/#group
   public static final ChainBuilder homeAnonymous =
       group("homeAnonymous")
           .on(homePage, session, exec(session -> session.set(PAGE_INDEX, 0)), products);

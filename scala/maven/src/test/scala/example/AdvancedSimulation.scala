@@ -10,7 +10,7 @@ import example.endpoints.APIEndpoints.withAuthenticationHeader
 class AdvancedSimulation extends Simulation {
 
   // Define HTTP protocol configuration with authentication header
-  // Reference: https://docs.gatling.io/reference/script/protocols/http/protocol/
+  // Reference: https://docs.gatling.io/reference/script/http/protocol/
   private val httpProtocolWithAuthentication = withAuthenticationHeader(
     http
       .baseUrl(baseUrl)
@@ -21,7 +21,7 @@ class AdvancedSimulation extends Simulation {
   )
 
   // Define scenario 1 with a random traffic distribution
-  // Reference: https://docs.gatling.io/reference/script/core/scenario/#randomswitch
+  // Reference: https://docs.gatling.io/concepts/scenario/#randomswitch
   private val scn1: ScenarioBuilder = scenario("Scenario 1")
     .exitBlockOnFail(
       randomSwitch(
@@ -50,7 +50,7 @@ class AdvancedSimulation extends Simulation {
     .exitHereIfFailed
 
   // Define scenario 2 with a uniform traffic distribution
-  // Reference: https://docs.gatling.io/reference/script/core/scenario/#uniformrandomswitch
+  // Reference: https://docs.gatling.io/concepts/scenario/#uniformrandomswitch
   private val scn2: ScenarioBuilder = scenario("Scenario 2")
     .exitBlockOnFail(
       uniformRandomSwitch(
@@ -79,7 +79,7 @@ class AdvancedSimulation extends Simulation {
     .exitHereIfFailed
 
   // Define different load injection profiles
-  // Reference: https://docs.gatling.io/reference/script/core/injection/
+  // Reference: https://docs.gatling.io/concepts/injection/
   private def injectionProfile(scn: ScenarioBuilder): PopulationBuilder = {
     testType match {
       case "capacity" =>
@@ -109,7 +109,7 @@ class AdvancedSimulation extends Simulation {
   }
 
   // Define assertions for different test types
-  // Reference: https://docs.gatling.io/reference/script/core/assertions/
+  // Reference: https://docs.gatling.io/concepts/assertions/
   private def assertions: Seq[Assertion] = Seq(
     global.responseTime.percentile(90.0).lt(500),
     global.failedRequests.percent.lt(5.0)
