@@ -57,26 +57,25 @@ public class ScenarioGroups {
   public static final ChainBuilder addToCart =
       group("addToCart")
           .on(
-              exec(
-                  session -> {
-                    try {
-                      // Deserialize product list from session
-                      List<Product> products =
-                          mapper.readValue(
-                              session.getString(PRODUCTS), new TypeReference<List<Product>>() {});
+              exec(session -> {
+                try {
+                  // Deserialize product list from session
+                  List<Product> products =
+                      mapper.readValue(
+                          session.getString(PRODUCTS), new TypeReference<List<Product>>() {});
 
-                      // Select the first product and add it to cart
-                      Product myFirstProduct = products.get(0);
-                      List<Product> cartItems = new ArrayList<>();
-                      cartItems.add(myFirstProduct);
+                  // Select the first product and add it to cart
+                  Product myFirstProduct = products.get(0);
+                  List<Product> cartItems = new ArrayList<>();
+                  cartItems.add(myFirstProduct);
 
-                      // Serialize updated cart list back to session
-                      String cartItemsJsonString = mapper.writeValueAsString(cartItems);
-                      return session.set(CART_ITEMS, cartItemsJsonString);
-                    } catch (Exception e) {
-                      throw new RuntimeException(e);
-                    }
-                  }),
+                  // Serialize updated cart list back to session
+                  String cartItemsJsonString = mapper.writeValueAsString(cartItems);
+                  return session.set(CART_ITEMS, cartItemsJsonString);
+                } catch (Exception e) {
+                  throw new RuntimeException(e);
+                }
+              }),
               cart);
 
   // Define checkout process

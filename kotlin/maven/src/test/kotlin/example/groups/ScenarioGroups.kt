@@ -18,7 +18,7 @@ data class Product(
     val price: String,
     val quantity: Int,
     val imageSrc: String,
-    val imageAlt: String
+    val imageAlt: String,
 )
 
 // ObjectMapper for JSON serialization/deserialization
@@ -56,7 +56,9 @@ val addToCart: ChainBuilder =
                 // Deserialize product list from session
                 val products: List<Product> =
                     mapper.readValue(
-                        session.getString(PRODUCTS), object : TypeReference<List<Product>>() {})
+                        session.getString(PRODUCTS),
+                        object : TypeReference<List<Product>>() {},
+                    )
 
                 // Select the first product and add it to cart
                 val myFirstProduct = products[0]
@@ -70,7 +72,8 @@ val addToCart: ChainBuilder =
                 throw RuntimeException(e)
               }
             },
-            cart)
+            cart,
+        )
 
 // Define checkout process
 val buy: ChainBuilder = group("buy").on(checkOut)

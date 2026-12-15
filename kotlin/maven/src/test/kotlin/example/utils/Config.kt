@@ -11,10 +11,12 @@ val targetEnv: String = System.getProperty("targetEnv", "DEV")
 val vu: Int = System.getProperty("vu")?.toInt() ?: 1 // Number of virtual users
 val duration: Duration =
     Duration.ofMinutes(
-        System.getProperty("durationMinutes")?.toInt()?.toLong() ?: 1L) // Test duration in minutes
+        System.getProperty("durationMinutes")?.toInt()?.toLong() ?: 1L,
+    ) // Test duration in minutes
 val rampDuration: Duration =
     Duration.ofMinutes(
-        System.getProperty("rampDurationMinutes")?.toInt()?.toLong() ?: 1L) // Ramp-up duration
+        System.getProperty("rampDurationMinutes")?.toInt()?.toLong() ?: 1L,
+    ) // Ramp-up duration
 val minPauseSec: Long =
     System.getProperty("minPauseSec")?.toInt()?.toLong() ?: 5 // Minimum pause between actions
 val maxPauseSec: Long =

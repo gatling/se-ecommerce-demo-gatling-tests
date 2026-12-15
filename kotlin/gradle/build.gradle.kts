@@ -3,7 +3,7 @@ plugins {
     kotlin("plugin.allopen") version "2.4.21"
     id("com.diffplug.spotless") version "8.12.0"
     // The following line allows to load io.gatling.gradle plugin and directly apply it
-    id("io.gatling.gradle") version "3.16.1"
+    id("io.gatling.gradle") version "3.17.0"
 }
 
 tasks.withType(JavaCompile::class) {

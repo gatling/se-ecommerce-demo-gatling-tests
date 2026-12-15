@@ -5,7 +5,7 @@ data class EnvInfo(
     val pageUrl: String,
     val baseUrl: String,
     val usersFeederFile: String,
-    val productsFeederFile: String
+    val productsFeederFile: String,
 )
 
 object TargetEnvResolver {
@@ -18,13 +18,15 @@ object TargetEnvResolver {
               pageUrl = "https://ecomm.gatling.io",
               baseUrl = "https://api-ecomm.gatling.io",
               usersFeederFile = "data/users_dev.json",
-              productsFeederFile = "data/products_dev.csv")
+              productsFeederFile = "data/products_dev.csv",
+          )
       else ->
           EnvInfo(
               pageUrl = "https://ecomm.gatling.io",
               baseUrl = "https://api-ecomm.gatling.io",
               usersFeederFile = "data/users_dev.json",
-              productsFeederFile = "data/products_dev.csv")
+              productsFeederFile = "data/products_dev.csv",
+          )
     }
   }
 }

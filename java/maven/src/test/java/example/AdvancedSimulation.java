@@ -110,25 +110,24 @@ public class AdvancedSimulation extends Simulation {
     };
   }
 
-  // Define assertions for different test types
-  // Reference: https://docs.gatling.io/concepts/assertions/
-  static final List<Assertion> assertions =
+  // Define SLOs for different test types
+  static final List<Slo> slos =
       List.of(
-          global().responseTime().percentile(90.0).lt(500),
-          global().failedRequests().percent().lt(5.0));
+          slo.requests().responseTime().percentile(90.0).lt(500),
+          slo.requests().errorRatio().lt(5.0));
 
-  static final List<Assertion> getAssertions() {
+  static final List<Slo> getSlos() {
     return switch (testType) {
-      case "capacity", "soak", "stress", "breakpoint", "ramp-hold" -> assertions;
-      case "smoke" -> List.of(global().failedRequests().count().lt(1L));
-      default -> assertions;
+      case "capacity", "soak", "stress", "breakpoint", "ramp-hold" -> slos;
+      case "smoke" -> List.of(slo.requests().errorCount().is(0));
+      default -> slos;
     };
   }
 
-  // Set up the simulation with scenarios, load profiles, and assertions
+  // Set up the simulation with scenarios, load profiles, and SLOs
   {
     setUp(injectionProfile(scn1), injectionProfile(scn2))
-        .assertions(getAssertions())
+        .slos(getSlos())
         .protocols(httpProtocolWithAuthentication);
   }
 }

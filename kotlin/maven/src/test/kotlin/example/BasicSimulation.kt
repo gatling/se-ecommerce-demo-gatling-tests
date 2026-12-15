@@ -16,16 +16,17 @@ class BasicSimulation : Simulation() {
           .baseUrl("https://api-ecomm.gatling.io")
           .acceptHeader("application/json")
           .userAgentHeader(
-              "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/134.0.0.0 Safari/537.36")
+              "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/134.0.0.0 Safari/537.36",
+          )
 
   // Define scenario
   private val scenario: ScenarioBuilder = scenario("Scenario").exec(http("Session").get("/session"))
 
-  // Define assertions
-  private val assertion: Assertion = global().failedRequests().count().lt(1L)
+  // Define SLOs
+  private val noErrors: Slo = slo.requests().errorCount().shouldBe(0.0)
 
   // Define injection profile and execute the test
   init {
-    setUp(scenario.injectOpen(atOnceUsers(vu))).assertions(assertion).protocols(httpProtocol)
+    setUp(scenario.injectOpen(atOnceUsers(vu))).slos(noErrors).protocols(httpProtocol)
   }
 }

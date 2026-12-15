@@ -20,7 +20,9 @@ class AdvancedSimulation : Simulation() {
                 .baseUrl(baseUrl)
                 .acceptHeader("application/json")
                 .userAgentHeader(
-                    "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/134.0.0.0 Safari/537.36"))
+                    "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/134.0.0.0 Safari/537.36",
+                ),
+        )
   }
 
   // Define scenario 1 with a random traffic distribution
@@ -42,7 +44,9 @@ class AdvancedSimulation : Simulation() {
                                       pause(minPauseSec, maxPauseSec),
                                       addToCart,
                                       pause(minPauseSec, maxPauseSec),
-                                      buy)),
+                                      buy,
+                                  ),
+                          ),
                       percent(usPerc)
                           .then(
                               group("us")
@@ -54,7 +58,11 @@ class AdvancedSimulation : Simulation() {
                                       pause(minPauseSec, maxPauseSec),
                                       addToCart,
                                       pause(minPauseSec, maxPauseSec),
-                                      buy))))
+                                      buy,
+                                  ),
+                          ),
+                  ),
+          )
           .exitHereIfFailed()
 
   // Define scenario 2 with a uniform traffic distribution
@@ -74,7 +82,8 @@ class AdvancedSimulation : Simulation() {
                               pause(minPauseSec, maxPauseSec),
                               addToCart,
                               pause(minPauseSec, maxPauseSec),
-                              buy),
+                              buy,
+                          ),
                       group("us")
                           .on(
                               homeAnonymous,
@@ -84,7 +93,10 @@ class AdvancedSimulation : Simulation() {
                               pause(minPauseSec, maxPauseSec),
                               addToCart,
                               pause(minPauseSec, maxPauseSec),
-                              buy)))
+                              buy,
+                          ),
+                  ),
+          )
           .exitHereIfFailed()
 
   // Define different load injection profiles
@@ -97,42 +109,44 @@ class AdvancedSimulation : Simulation() {
                   .times(4)
                   .eachLevelLasting(duration)
                   .separatedByRampsLasting(4)
-                  .startingFrom(10.0))
+                  .startingFrom(10.0),
+          )
       "soak" -> scn.injectOpen(constantUsersPerSec(vu.toDouble()).during(duration))
       "stress" -> scn.injectOpen(stressPeakUsers(vu).during(duration))
       "breakpoint" -> scn.injectOpen(rampUsers(vu).during(duration))
       "ramp-hold" ->
           scn.injectOpen(
               rampUsersPerSec(0.0).to(vu.toDouble()).during(rampDuration),
-              constantUsersPerSec(vu.toDouble()).during(duration))
+              constantUsersPerSec(vu.toDouble()).during(duration),
+          )
       "smoke" -> scn.injectOpen(atOnceUsers(1))
       else -> scn.injectOpen(atOnceUsers(vu))
     }
   }
 
-  // Define assertions for different test types
-  // Reference: https://docs.gatling.io/concepts/assertions/
-  private val assertions: List<Assertion> =
+  // Define SLOs for different test types
+  private val slos: List<Slo> =
       listOf(
-          global().responseTime().percentile(90.0).lt(500),
-          global().failedRequests().percent().lt(5.0))
+          slo.requests().responseTime().percentile(90.0).lt(500.0),
+          slo.requests().errorRatio().lt(5.0),
+      )
 
-  private fun getAssertions(): List<Assertion> {
+  private fun getSlos(): List<Slo> {
     return when (testType) {
       "capacity",
       "soak",
       "stress",
       "breakpoint",
-      "ramp-hold" -> assertions
-      "smoke" -> listOf(global().failedRequests().count().lt(1L))
-      else -> assertions
+      "ramp-hold" -> slos
+      "smoke" -> listOf(slo.requests().errorCount().shouldBe(0.0))
+      else -> slos
     }
   }
 
-  // Set up the simulation with scenarios, load profiles, and assertions
+  // Set up the simulation with scenarios, load profiles, and SLOs
   init {
     setUp(injectionProfile(scn1), injectionProfile(scn2))
-        .assertions(getAssertions())
+        .slos(getSlos())
         .protocols(httpProtocolWithAuthentication)
   }
 }
