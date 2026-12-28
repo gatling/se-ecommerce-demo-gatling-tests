@@ -1,5 +1,5 @@
 plugins {
-    kotlin("jvm") version "2.4.21"
+    kotlin("jvm") version "2.5.0"
     kotlin("plugin.allopen") version "2.4.21"
     id("com.diffplug.spotless") version "8.12.0"
     // The following line allows to load io.gatling.gradle plugin and directly apply it
